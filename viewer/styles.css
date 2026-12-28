@@ -1,0 +1,264 @@
+:root {
+  --ink: #1d2430;
+  --muted: #5b6573;
+  --paper: #f6f1e7;
+  --card: #fffdf8;
+  --line: #d7cbb8;
+  --accepted: #1f6b45;
+  --accepted-bg: #e5f4eb;
+  --flagged: #9a3412;
+  --flagged-bg: #ffedd5;
+  --abstained: #4b5563;
+  --abstained-bg: #eceff3;
+  --accent: #1f4e79;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.site-header,
+main {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.site-header {
+  padding: 2rem 0 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font: 600 0.78rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.6rem;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.1rem;
+}
+
+.lede,
+.hint,
+.limits,
+.export p,
+.demo p {
+  color: var(--muted);
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.15rem 1.2rem 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.demo-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+
+.demo-values div,
+.source-card,
+.result-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.8rem;
+}
+
+.demo-values dt,
+.source-card .label,
+.result-card .label {
+  color: var(--muted);
+  font: 600 0.75rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.demo-values dd,
+.source-card .value,
+.result-card .value {
+  margin: 0.25rem 0 0;
+  font-size: 1.6rem;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font: 600 0.9rem/1.2 ui-sans-serif, system-ui, sans-serif;
+}
+
+select,
+.button {
+  font: 1rem/1.2 ui-sans-serif, system-ui, sans-serif;
+}
+
+select {
+  min-width: 12rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.month-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  cursor: pointer;
+  font: 600 0.82rem/1.2 ui-sans-serif, system-ui, sans-serif;
+}
+
+.chip[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+}
+
+.chip.accepted {
+  background: var(--accepted-bg);
+  color: var(--accepted);
+}
+
+.chip.flagged {
+  background: var(--flagged-bg);
+  color: var(--flagged);
+}
+
+.chip.abstained {
+  background: var(--abstained-bg);
+  color: var(--abstained);
+}
+
+.result-card {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.status {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font: 700 0.85rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.status.accepted {
+  background: var(--accepted-bg);
+  color: var(--accepted);
+}
+
+.status.flagged {
+  background: var(--flagged-bg);
+  color: var(--flagged);
+}
+
+.status.abstained {
+  background: var(--abstained-bg);
+  color: var(--abstained);
+}
+
+.source-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.source-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.7rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.source-card a {
+  color: var(--accent);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 0.95rem/1.35 ui-sans-serif, system-ui, sans-serif;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0.4rem;
+  text-align: left;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr.selected {
+  background: #eef4fa;
+}
+
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (max-width: 720px) {
+  .demo-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

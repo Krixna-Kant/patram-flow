@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Station evidence viewer · Delhi 1877</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="eyebrow">Monsoon Memory · 1877 rainfall report</p>
+      <h1>Station evidence viewer</h1>
+      <p class="lede">
+        Inspect the printed observation, average, and departure for one station
+        and month, then keep the cross-table checker result. Values are
+        hand-checked. This repository has not run Patram.
+      </p>
+    </header>
+
+    <main>
+      <section class="demo" id="demo" aria-labelledby="demo-title">
+        <p class="eyebrow">Opening example</p>
+        <h2 id="demo-title">Delhi, June 1877</h2>
+        <p>
+          Archive OCR reads <strong>8.70</strong> inches. The scan shows
+          <strong>3.70</strong>. The printed average is <strong>2.92</strong> and
+          the signed departure is <strong>+0.78</strong>. Those two corroborate
+          3.70. This comparison was checked by hand, not by Patram.
+        </p>
+        <dl class="demo-values">
+          <div>
+            <dt>Archive OCR</dt>
+            <dd>8.70</dd>
+          </div>
+          <div>
+            <dt>Printed observation</dt>
+            <dd>3.70</dd>
+          </div>
+          <div>
+            <dt>Average</dt>
+            <dd>2.92</dd>
+          </div>
+          <div>
+            <dt>Departure</dt>
+            <dd>+0.78</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="controls" aria-labelledby="picker-title">
+        <h2 id="picker-title">Choose a station and month</h2>
+        <form id="picker" class="picker">
+          <label>
+            Station
+            <select id="station" name="station"></select>
+          </label>
+          <label>
+            Month
+            <select id="month" name="month"></select>
+          </label>
+        </form>
+        <p class="hint" id="station-hint">
+          Only Delhi is in the hand-checked tables used here.
+        </p>
+        <div class="month-chips" id="month-chips" role="list"></div>
+      </section>
+
+      <section class="result" id="result" aria-live="polite"></section>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Original scan crops</h2>
+        <p class="hint">
+          Crops are from Internet Archive pages n402, n112, and n121. Open the
+          full page if you need the surrounding stations.
+        </p>
+        <div class="source-grid" id="source-grid"></div>
+      </section>
+
+      <section class="year" aria-labelledby="year-title">
+        <h2 id="year-title">Delhi 1877 reviewed months</h2>
+        <p class="hint">
+          September and November observations are printed as <code>...</code>.
+          The checker abstains and does not fill those cells.
+        </p>
+        <div class="table-wrap">
+          <table id="year-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Observation</th>
+                <th>Average</th>
+                <th>Departure</th>
+                <th>Checker</th>
+                <th>Reading</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="export" aria-labelledby="export-title">
+        <h2 id="export-title">Export reviewed Delhi readings</h2>
+        <p>
+          The export keeps accepted printed observations and leaves September
+          and November unread.
+        </p>
+        <div class="export-actions">
+          <a class="button" id="export-csv" href="export.csv" download="delhi-1877-reviewed.csv">Download CSV</a>
+          <a class="button secondary" id="export-json" href="export.json" download="delhi-1877-reviewed.json">Download JSON</a>
+        </div>
+      </section>
+
+      <section class="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">Limits</h2>
+        <ul>
+          <li>Only Delhi 1877 is hand-checked in this viewer.</li>
+          <li>The checker tests average plus signed departure against the printed observation. It does not recover lost weather data.</li>
+          <li>September and November stay unread because the observation cells are printed as <code>...</code>.</li>
+          <li>Patram did not run in this repository. Archive OCR 8.70 is the known June mismatch, not a model output from this checkout.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
