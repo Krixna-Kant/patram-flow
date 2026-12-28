@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monsoon Memory · 1877 rainfall readings</title>
+    <meta
+      name="description"
+      content="Monsoon Memory checks station rainfall in India's 1877 meteorological report. A month is accepted only when the printed average plus signed departure equals the printed observation."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <p class="kicker">1877 rainfall report</p>
+        <p class="wordmark">Monsoon Memory</p>
+        <nav aria-label="Page">
+          <a href="#delhi">Delhi, June</a>
+          <a href="#checker">Checker</a>
+          <a href="#score">Held-out score</a>
+          <a href="#viewer">Evidence viewer</a>
+          <a href="https://github.com/Krixna-Kant/patram-flow">Repository</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="lead wrap">
+        <h1>Which printed rainfall reading can a researcher trust?</h1>
+        <p class="deck">
+          India's 1877 meteorological report is public. The archive's digital
+          text can still disagree with the printed page. Monsoon Memory checks a
+          station month against the printed average and signed departure, then
+          accepts, flags, or abstains. The work is a transcription check of a
+          printed report. It does not recover lost weather data.
+        </p>
+        <p class="source-line">
+          Source:
+          <a href="https://archive.org/details/reportonmeteorol1877indiuoft"
+            >Report on the Meteorology of India in 1877</a
+          >, Internet Archive.
+        </p>
+      </section>
+
+      <section class="wrap" id="delhi" aria-labelledby="delhi-title">
+        <header class="section-head">
+          <p class="kicker">Opening example</p>
+          <h2 id="delhi-title">Delhi, June 1877</h2>
+        </header>
+        <p>
+          Archive text reads <strong>8.70</strong> inches. The printed
+          observation is <strong>3.70</strong>. The printed average is
+          <strong>2.92</strong> and the signed departure is
+          <strong>+0.78</strong>. Those two figures sum to 3.70. This comparison
+          was checked by hand against the scans.
+        </p>
+        <dl class="figures">
+          <div>
+            <dt>Archive text</dt>
+            <dd>8.70</dd>
+            <dd class="unit">inches</dd>
+          </div>
+          <div>
+            <dt>Printed observation</dt>
+            <dd>3.70</dd>
+            <dd class="unit">page n402</dd>
+          </div>
+          <div>
+            <dt>Average</dt>
+            <dd>2.92</dd>
+            <dd class="unit">page n112</dd>
+          </div>
+          <div>
+            <dt>Departure</dt>
+            <dd>+0.78</dd>
+            <dd class="unit">page n121</dd>
+          </div>
+        </dl>
+        <figure class="scan">
+          <img
+            src="scans/n402-delhi.jpg"
+            alt="Delhi row from Table XII, inches of rainfall in each month of 1877. June is printed as 3.70."
+          />
+          <figcaption>
+            Table XII, page n402. Delhi June is printed as 3.70. The archive
+            text 8.70 is the mismatched transcription.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap" id="checker" aria-labelledby="checker-title">
+        <header class="section-head">
+          <p class="kicker">Rule</p>
+          <h2 id="checker-title">When a month is accepted</h2>
+        </header>
+        <p>
+          The checker matches one station and one month across three printed
+          tables: the observation, the average, and the signed departure. A
+          month is accepted only when average plus signed departure equals the
+          printed observation. For Delhi, June 1877, that check is
+          2.92 + 0.78 = 3.70.
+        </p>
+        <ol class="rules">
+          <li>
+            Accept the printed observation when the three tables agree at
+            printed precision.
+          </li>
+          <li>
+            Flag a disagreement for review. The archive value 8.70 disagrees
+            with 3.70 and is flagged.
+          </li>
+          <li>
+            Abstain when the observation is printed as <code>...</code>. The
+            checker never fills a calculated value in place of a printed
+            reading.
+          </li>
+        </ol>
+        <p>
+          On the hand-checked Delhi tables, September and November observations
+          are printed as <code>...</code>. Those months stay unread.
+        </p>
+      </section>
+
+      <section class="wrap" id="score" aria-labelledby="score-title">
+        <header class="section-head">
+          <p class="kicker">Held-out score</p>
+          <h2 id="score-title">Gurgaon and Karnal, 24 months</h2>
+        </header>
+        <p>
+          The held-out score uses Gurgaon and Karnal for all 12 months of 1877:
+          24 months. Delhi is excluded. Printed labels were checked against the
+          scans. Patram readings are recorded crop reads.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col">Wrong accepts</th>
+                <th scope="col">Coverage</th>
+                <th scope="col">Accepted</th>
+                <th scope="col">Review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Archive OCR</th>
+                <td>5</td>
+                <td>0.958</td>
+                <td>23</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <th scope="row">Patram alone</th>
+                <td>0</td>
+                <td>0.958</td>
+                <td>23</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <th scope="row">Patram with the checker</th>
+                <td>0</td>
+                <td>0.958</td>
+                <td>23</td>
+                <td>1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The one review is Gurgaon November, printed as <code>...</code>. On
+          these checked reads, the checker did not beat Patram. Patram alone
+          and Patram with the checker both recorded 0 wrong accepts, coverage
+          0.958, 23 accepted, and 1 review. Patram already matched the printed
+          observations on this set, so the checker had no remaining Patram
+          error to catch.
+        </p>
+      </section>
+
+      <section class="wrap viewer" id="viewer" aria-labelledby="viewer-title">
+        <header class="section-head">
+          <p class="kicker">Station evidence</p>
+          <h2 id="viewer-title">Delhi evidence viewer</h2>
+        </header>
+        <p>
+          Inspect the printed observation, average, and departure for one Delhi
+          month, then keep the cross-table checker result. Values are
+          hand-checked. This page does not run Patram.
+        </p>
+
+        <noscript>
+          <p>
+            The June figures and the Delhi year table below remain readable
+            without scripts. Month picking, the archive-text check, and export
+            need JavaScript.
+          </p>
+        </noscript>
+
+        <div class="picker-block">
+          <h3>Choose a month</h3>
+          <form id="picker" class="picker">
+            <label>
+              Station
+              <select id="station" name="station"></select>
+            </label>
+            <label>
+              Month
+              <select id="month" name="month"></select>
+            </label>
+          </form>
+          <p class="hint">Only Delhi is in the hand-checked tables used here.</p>
+          <div class="month-chips" id="month-chips" role="list"></div>
+        </div>
+
+        <div class="result" id="result" aria-live="polite"></div>
+
+        <div class="sources">
+          <h3>Original scan crops</h3>
+          <p class="hint">
+            Crops are from Internet Archive pages n402, n112, and n121. Open the
+            full page if you need the surrounding stations.
+          </p>
+          <div class="source-grid" id="source-grid">
+            <article class="source-card">
+              <div class="label">Observation · n402</div>
+              <div class="value">3.70</div>
+              <p>Table XII — inches of rainfall in each month of 1877</p>
+              <p>
+                <a
+                  href="https://archive.org/details/reportonmeteorol1877indiuoft/page/n402"
+                  >Open archive page n402</a
+                >
+              </p>
+              <img
+                src="scans/n402-delhi.jpg"
+                alt="Delhi row crop from archive page n402"
+              />
+            </article>
+            <article class="source-card">
+              <div class="label">Average · n112</div>
+              <div class="value">2.92</div>
+              <p>Table XV — average monthly and annual rainfall</p>
+              <p>
+                <a
+                  href="https://archive.org/details/reportonmeteorol1877indiuoft/page/n112"
+                  >Open archive page n112</a
+                >
+              </p>
+              <img
+                src="scans/n112-delhi.jpg"
+                alt="Delhi row crop from archive page n112"
+              />
+            </article>
+            <article class="source-card">
+              <div class="label">Departure · n121</div>
+              <div class="value">+0.78</div>
+              <p>
+                Table XVI — comparison of 1877 rainfall with the Table XV
+                average
+              </p>
+              <p>
+                <a
+                  href="https://archive.org/details/reportonmeteorol1877indiuoft/page/n121"
+                  >Open archive page n121</a
+                >
+              </p>
+              <img
+                src="scans/n121-delhi.jpg"
+                alt="Delhi row crop from archive page n121"
+              />
+            </article>
+          </div>
+        </div>
+
+        <div class="year">
+          <h3>Delhi 1877 reviewed months</h3>
+          <p class="hint">
+            September and November observations are printed as
+            <code>...</code>. The checker abstains and does not fill those
+            cells.
+          </p>
+          <div class="table-wrap">
+            <table id="year-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Observation</th>
+                  <th>Average</th>
+                  <th>Departure</th>
+                  <th>Checker</th>
+                  <th>Reading</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-month="January">
+                  <td>January</td>
+                  <td>2.30</td>
+                  <td>0.92</td>
+                  <td>+1.38</td>
+                  <td>accepted</td>
+                  <td>2.30</td>
+                </tr>
+                <tr data-month="February">
+                  <td>February</td>
+                  <td>2.10</td>
+                  <td>0.60</td>
+                  <td>+1.50</td>
+                  <td>accepted</td>
+                  <td>2.10</td>
+                </tr>
+                <tr data-month="March">
+                  <td>March</td>
+                  <td>0.20</td>
+                  <td>0.71</td>
+                  <td>-0.51</td>
+                  <td>accepted</td>
+                  <td>0.20</td>
+                </tr>
+                <tr data-month="April">
+                  <td>April</td>
+                  <td>0.20</td>
+                  <td>0.38</td>
+                  <td>-0.18</td>
+                  <td>accepted</td>
+                  <td>0.20</td>
+                </tr>
+                <tr data-month="May">
+                  <td>May</td>
+                  <td>0.30</td>
+                  <td>0.78</td>
+                  <td>-0.48</td>
+                  <td>accepted</td>
+                  <td>0.30</td>
+                </tr>
+                <tr class="selected" data-month="June">
+                  <td>June</td>
+                  <td>3.70</td>
+                  <td>2.92</td>
+                  <td>+0.78</td>
+                  <td>accepted</td>
+                  <td>3.70</td>
+                </tr>
+                <tr data-month="July">
+                  <td>July</td>
+                  <td>1.30</td>
+                  <td>8.55</td>
+                  <td>-7.25</td>
+                  <td>accepted</td>
+                  <td>1.30</td>
+                </tr>
+                <tr data-month="August">
+                  <td>August</td>
+                  <td>0.10</td>
+                  <td>6.72</td>
+                  <td>-6.62</td>
+                  <td>accepted</td>
+                  <td>0.10</td>
+                </tr>
+                <tr data-month="September">
+                  <td>September</td>
+                  <td>...</td>
+                  <td>4.88</td>
+                  <td>-4.88</td>
+                  <td>abstained</td>
+                  <td>—</td>
+                </tr>
+                <tr data-month="October">
+                  <td>October</td>
+                  <td>5.30</td>
+                  <td>0.54</td>
+                  <td>+4.76</td>
+                  <td>accepted</td>
+                  <td>5.30</td>
+                </tr>
+                <tr data-month="November">
+                  <td>November</td>
+                  <td>...</td>
+                  <td>0.09</td>
+                  <td>-0.09</td>
+                  <td>abstained</td>
+                  <td>—</td>
+                </tr>
+                <tr data-month="December">
+                  <td>December</td>
+                  <td>2.40</td>
+                  <td>0.33</td>
+                  <td>+2.07</td>
+                  <td>accepted</td>
+                  <td>2.40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="export">
+          <h3>Export reviewed Delhi readings</h3>
+          <p>
+            The export keeps accepted printed observations and leaves September
+            and November unread.
+          </p>
+          <div class="export-actions">
+            <a
+              class="button"
+              id="export-csv"
+              href="delhi-1877-reviewed.csv"
+              download="delhi-1877-reviewed.csv"
+              >Download CSV</a
+            >
+            <a
+              class="button secondary"
+              id="export-json"
+              href="delhi-1877-reviewed.json"
+              download="delhi-1877-reviewed.json"
+              >Download JSON</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap limits" id="limits" aria-labelledby="limits-title">
+        <header class="section-head">
+          <p class="kicker">Limits</p>
+          <h2 id="limits-title">What this page does not claim</h2>
+        </header>
+        <ul>
+          <li>
+            The checker tests whether the three printed tables agree. It does
+            not independently measure rainfall.
+          </li>
+          <li>
+            This is a transcription check of a public printed report. It does
+            not recover lost weather data.
+          </li>
+          <li>
+            The held-out set is 24 months on two stations. A larger set with
+            real Patram errors is still needed to measure whether the
+            cross-table check reduces wrong accepts.
+          </li>
+          <li>
+            The viewer uses hand-checked Delhi 1877 tables only. This page does
+            not run Patram.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Repository:
+          <a href="https://github.com/Krixna-Kant/patram-flow"
+            >https://github.com/Krixna-Kant/patram-flow</a
+          >
+        </p>
+        <p>MIT license. Open <code>site/index.html</code> in a browser. No build step is required.</p>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="viewer.js"></script>
+  </body>
+</html>
