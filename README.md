@@ -50,6 +50,7 @@ python3 -m pipeline.viewer
 - Evaluation: `python3 eval/run.py` prints the held-out Gurgaon and Karnal scores. Use `--json` for machine-readable output.
 - Tests: the unittest command above covers the checker, viewer, and evaluation.
 - Viewer: `python3 -m pipeline.viewer`, then open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Pick a month to see the three source values, the checker result, and the scan crops. Export reviewed Delhi readings as CSV or JSON.
+- Public page: open [`site/index.html`](site/index.html) in a browser. No build step is required.
 
 ## Held-out score
 
