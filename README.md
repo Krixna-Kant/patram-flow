@@ -16,6 +16,8 @@ A month is accepted only when average plus signed departure equals the printed o
 
 `pipeline/read.py` records the Kaggle load path that already worked for Patram 1.5: `Patram15Processor`, `processor(text, images)`, and `device_map="auto"` across two T4s. This repository scores recorded Kaggle reads. It does not run Patram.
 
+Further detail is in [docs/method.md](docs/method.md) and [docs/kaggle.md](docs/kaggle.md).
+
 ## Delhi, June 1877
 
 The station evidence viewer opens on Delhi, June 1877. These figures were checked by hand against the scans. Delhi is the demo station and is excluded from the held-out score.
@@ -84,6 +86,11 @@ A deliberate month swap is scored separately. Each month is given the next month
 - The viewer currently serves hand-checked Delhi 1877 tables only.
 - September and November Delhi observations, and Gurgaon November, stay unread because those cells are printed as `...`.
 - The checker tests internal consistency of the printed tables. It does not independently measure rainfall.
+
+## Documentation
+
+- [docs/method.md](docs/method.md): observation, average, and departure tables; accept, flag, and abstain rules; held-out result.
+- [docs/kaggle.md](docs/kaggle.md): Patram 1.5 load path on Kaggle T4 x2, including crop reads.
 
 ## License
 
